@@ -1,3 +1,6 @@
 # Videos
 video/*
 !video/.gitkeep
+
+# Turnstile Secret Key, nur auf dem Server
+turnstile_secret.php

@@ -48,13 +48,13 @@ function gueltigeEmail($email) {
 }
 
 // Prüft das Turnstile-Token bei Cloudflare.
-// Der Secret Key liegt in turnstile_secret.php, einen Ordner oberhalb der Website.
+// Der Secret Key liegt in turnstile_secret.php im selben Ordner (nicht in Git, siehe .gitignore).
 // Rückgabe: true = bestanden, false = nicht bestanden, null = Prüfung nicht möglich.
 function turnstilePruefen($token) {
     if ($token === '' || strlen($token) > 2048) {
         return false;
     }
-    $datei = dirname(__DIR__) . '/turnstile_secret.php';
+    $datei = __DIR__ . '/turnstile_secret.php';
     $secret = is_readable($datei) ? include $datei : '';
     if (!is_string($secret) || trim($secret) === '') {
         error_log('Kalkulator: turnstile_secret.php fehlt oder ist leer.');
