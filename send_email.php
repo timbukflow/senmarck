@@ -88,7 +88,12 @@ $message_body .= $table_data;
 $message_body .= "</table>";
 
 $headers = "From: sales@senmarck.ch\r\n";
+$headers .= "MIME-Version: 1.0\r\n";
 $headers .= "Content-Type: text/html; charset=utf-8\r\n";
+$headers .= "Content-Transfer-Encoding: base64\r\n";
+
+// Base64 mit kurzen Zeilen: der Mailserver lehnt Zeilen über 2000 Zeichen ab
+$message_body = chunk_split(base64_encode($message_body), 76, "\n");
 
 $to = "sales@senmarck.ch";
 $subject = "Energiespeicher Kalkulation";
