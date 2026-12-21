@@ -178,7 +178,7 @@ Version 2.0
                     <div>
                         <label for="email">E-Mail-Adresse*</label>
                         <input type="email" id="email" placeholder="Geben Sie Ihre E-Mail ein">
-                        <div class="cf-turnstile" data-sitekey="0x4AAAAAAG6PmY6QypO8DRfw" data-language="de" data-size="flexible"></div>
+                        <div class="cf-turnstile" data-sitekey="0x4AAAAAAG6PmY6QypO8DRfw" data-language="de" data-theme="light" data-size="normal"></div>
                         <button id="send-code">E-Mail verifizieren</button>
                         <p id="email-error" class="error"></p>
                         <p id="email-message" class="success-message"></p>
