@@ -178,6 +178,7 @@ Version 2.0
                     <div>
                         <label for="email">E-Mail-Adresse*</label>
                         <input type="email" id="email" placeholder="Geben Sie Ihre E-Mail ein">
+                        <div class="cf-turnstile" data-sitekey="0x4AAAAAAG6PmY6QypO8DRfw" data-language="de" data-size="flexible"></div>
                         <button id="send-code">E-Mail verifizieren</button>
                         <p id="email-error" class="error"></p>
                         <p id="email-message" class="success-message"></p>
@@ -341,7 +342,8 @@ Version 2.0
 
     <?php require_once 'footer.php'; ?>
     <?php require_once 'script.php'; ?>
-    <script src="energy-kalkulator.js"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script src="energy-kalkulator.js?v=2"></script>
     <?php require_once 'googleanalytics.php'; ?>
 </body>
 </html>

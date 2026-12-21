@@ -13,9 +13,23 @@ $(document).ready(function() {
             return;
         }
         
-        $.post('send_verification.php', { email: email }, function(response) {
+        // Turnstile: ohne bestandene Prüfung verschickt der Server keinen Code
+        const token = window.turnstile ? turnstile.getResponse() : '';
+        if (!token) {
+            $('#email-error').text("Bitte warten Sie, bis die Sicherheitsprüfung abgeschlossen ist, und versuchen Sie es erneut.").show();
+            return;
+        }
+
+        $.post('send_verification.php', { email: email, turnstile: token }, function(response) {
+            $('#email-error').hide();
+            $('#code-error').hide();
             $('#email-message').text("Ein Bestätigungscode wurde an Ihre E-Mail gesendet.").show();
             $('#code-container').show();
+        }).fail(function(xhr) {
+            $('#email-message').hide();
+            $('#email-error').text(xhr.responseText || "Der Code konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.").show();
+        }).always(function() {
+            turnstile.reset(); // Jedes Token gilt nur einmal
         });
     });
 
@@ -28,6 +42,8 @@ $(document).ready(function() {
                 $('#kalkulation-button').show();
                 $('.checkbox-container').addClass('show');
                 $('#code-error').hide();
+            } else if (response === "expired") {
+                $('#code-error').text("Der Code ist nicht mehr gültig. Bitte fordern Sie einen neuen an.").show();
             } else {
                 $('#code-error').text("Falscher Code, bitte erneut eingeben.").show();
             }
@@ -379,7 +395,14 @@ $(document).ready(function() {
                 // alert(response);
             },
             error: function(xhr, status, error) {
-                // alert("Es gab ein Problem beim Versenden Ihrer Anfrage.");
+                // Bestätigung abgelaufen: zurück zu den Kontaktdaten, damit die Anfrage nicht verloren geht
+                if (xhr.status === 403) {
+                    $('#content-container').hide();
+                    $('#contact-container').show();
+                    $('#kalkulation-button').hide();
+                    $('#email-message').hide();
+                    $('#email-error').text("Ihre Bestätigung ist abgelaufen. Bitte verifizieren Sie Ihre E-Mail-Adresse erneut.").show();
+                }
             }
         });
     }
